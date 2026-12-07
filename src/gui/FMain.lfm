@@ -4,16 +4,16 @@ object fmMain: TfmMain
   Top = 159
   Width = 623
   Caption = 'Fractals'
-  ClientHeight = 404
+  ClientHeight = 424
   ClientWidth = 623
   Color = clBtnFace
   Menu = MainMenu1
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  LCLVersion = '1.8.4.0'
   object iImg: TImage
     Left = 0
-    Height = 404
+    Height = 424
     Top = 0
     Width = 623
     Align = alClient
@@ -22,8 +22,8 @@ object fmMain: TfmMain
     Stretch = True
   end
   object MainMenu1: TMainMenu
-    left = 52
-    top = 81
+    Left = 52
+    Top = 81
     object File1: TMenuItem
       Caption = '&File'
       object SaveBitmap1: TMenuItem
@@ -127,7 +127,7 @@ object fmMain: TfmMain
     DefaultExt = '.png'
     Filter = 'PNG|*.png|Bitmap|*.bmp'
     Options = [ofOverwritePrompt, ofEnableSizing, ofViewDetail]
-    left = 156
-    top = 52
+    Left = 156
+    Top = 52
   end
 end

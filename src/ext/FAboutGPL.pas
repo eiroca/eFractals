@@ -29,9 +29,13 @@ uses
   SysUtils, Classes,  Forms, Controls, StdCtrls, Buttons;
 
 type
+
+  { TfmAboutGPL }
+
   TfmAboutGPL = class(TForm)
     BitBtn1: TBitBtn;
     Label1: TLabel;
+    procedure BitBtn1Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -59,6 +63,13 @@ begin
   finally
     fmAbout.Free;
   end;
+end;
+
+{ TfmAboutGPL }
+
+procedure TfmAboutGPL.BitBtn1Click(Sender: TObject);
+begin
+  Close;
 end;
 
 end.

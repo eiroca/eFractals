@@ -76,3 +76,4 @@ modules/
 #Windows
 *.bak
 **/Thumbs.db
+/src/eFractals
