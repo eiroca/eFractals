@@ -1,11 +1,12 @@
 object fmMain: TfmMain
   Left = 270
-  Height = 424
+  Height = 490
   Top = 159
-  Width = 623
+  Width = 640
+  Align = alClient
   Caption = 'Fractals'
-  ClientHeight = 424
-  ClientWidth = 623
+  ClientHeight = 490
+  ClientWidth = 640
   Color = clBtnFace
   Menu = MainMenu1
   LCLVersion = '4.8.0.0'
@@ -13,11 +14,11 @@ object fmMain: TfmMain
   OnDestroy = FormDestroy
   object iImg: TImage
     Left = 0
-    Height = 424
+    Height = 490
     Top = 0
-    Width = 623
+    Width = 640
     Align = alClient
-    AutoSize = True
+    Center = True
     Proportional = True
     Stretch = True
   end
@@ -73,52 +74,52 @@ object fmMain: TfmMain
     end
     object Other1: TMenuItem
       Caption = 'O&ther'
-      object Forest1: TMenuItem
+      object Forest: TMenuItem
         Caption = '&Forest'
-        OnClick = Forest1Click
+        OnClick = ForestClick
       end
-      object Leaf1: TMenuItem
+      object Leaf: TMenuItem
         Caption = '&Leaf'
-        OnClick = Leaf1Click
+        OnClick = LeafClick
       end
-      object tree1: TMenuItem
+      object Tree: TMenuItem
         Caption = '&Tree'
-        OnClick = tree1Click
+        OnClick = TreeClick
       end
-      object brownmotion2D: TMenuItem
-        Caption = 'Brownian Motion &2D'
-        OnClick = brownmotion2DClick
-      end
-      object brownmotion1D: TMenuItem
+      object BrownMotion1D: TMenuItem
         Caption = 'Brownian Motion &1D'
-        OnClick = brownmotion1DClick
+        OnClick = BrownMotion1DClick
+      end
+      object BrownMotion2D: TMenuItem
+        Caption = 'Brownian Motion &2D'
+        OnClick = BrownMotion2DClick
       end
     end
     object DLA2: TMenuItem
       Caption = 'DLA'
-      object DLA1: TMenuItem
+      object DLAClear: TMenuItem
         Caption = 'Clear'
-        OnClick = DLA1Click
+        OnClick = DLAClearClick
       end
-      object AddPoints1: TMenuItem
+      object DLAPoints: TMenuItem
         Caption = 'Add  Points'
         ShortCut = 16464
-        OnClick = AddPoints1Click
+        OnClick = DLAPointsClick
       end
-      object Aggregate1: TMenuItem
+      object DLAAggregate: TMenuItem
         Caption = 'Aggregate'
         ShortCut = 16449
-        OnClick = Aggregate1Click
+        OnClick = DLAAggregateClick
       end
-      object Shoot1: TMenuItem
+      object DLAShoot: TMenuItem
         Caption = 'Shoot'
         ShortCut = 16467
-        OnClick = Shoot1Click
+        OnClick = DLAShootClick
       end
-      object CloseHole1: TMenuItem
-        Caption = 'Close Hole'
+      object DLAHoles: TMenuItem
+        Caption = 'Close Holes'
         ShortCut = 16456
-        OnClick = CloseHole1Click
+        OnClick = DLAHolesClick
       end
     end
   end

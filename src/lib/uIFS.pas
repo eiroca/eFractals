@@ -1,5 +1,5 @@
 (* GPL > 3.0
-Copyright (C) 1996-2014 eIrOcA Enrico Croce & Simona Burzio
+Copyright (C) 1996-2026 eIrOcA Enrico Croce & Simona Burzio
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,18 +19,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 *)
 unit uIFS;
 
-{$IFDEF FPC}
-  {$MODE DELPHI}{$H+}
-{$ENDIF}
+{$MODE DELPHI}{$H+}
 
 interface
 
 uses
-{$IFnDEF FPC}
-  Windows,
-{$ELSE}
   LCLIntf, LCLType,
-{$ENDIF}
   SysUtils, Graphics, uGraph;
 
 type
@@ -42,33 +36,32 @@ type
   end;
 
   TIFSGraphic = class(TOffscreenGraphic)
-    protected
-     xsc, ysc: double;
-     XOff, YOff: integer;
-     asp:  double;
-     prob: array of double;
-     color: TColor;
-     ox, oy: double;
-    protected
-     function  FindTran: integer; virtual;
-     procedure BuildProb; virtual;
-     procedure MakeTran(var nx, ny: double); virtual;
-    public
-     constructor Create(mx, my: integer);
-     procedure Draw(iter: integer);
+  protected
+    xsc, ysc: double;
+    XOff, YOff: integer;
+    asp: double;
+    prob: array of double;
+    color: TColor;
+    ox, oy: double;
+  protected
+    function FindTran: integer; virtual;
+    procedure BuildProb; virtual;
+    procedure MakeTran(var nx, ny: double); virtual;
+  public
+    constructor Create(mx, my: integer);
+    procedure Draw(iter: integer);
   end;
 
   TForestGraphic = class(TIFSGraphic)
-    private
-     bx, by: double;
-    protected
-     procedure BuildProb; override;
-     procedure MakeTran(var nx, ny: double); override;
-    public
-     drawForest: boolean;
-    public
-     constructor Create(mx, my: integer);
-
+  private
+    bx, by: double;
+  protected
+    procedure BuildProb; override;
+    procedure MakeTran(var nx, ny: double); override;
+  public
+    drawForest: boolean;
+  public
+    constructor Create(mx, my: integer);
   end;
 
 implementation
@@ -95,14 +88,14 @@ const
 constructor TIFSGraphic.Create(mx, my: integer);
 begin
   inherited Create(mx, my);
-  xsc:= 1;
-  ysc:= 1;
-  XOff:= round(mx/2);
-  YOff:= my-100;
-  ox:=0;
-  oy:=0;
-  asp:=my/mx;
-  color:= RGB(16, 255, 16);
+  xsc := 1;
+  ysc := 1;
+  XOff := round(mx / 2);
+  YOff := my - 100;
+  ox := 0;
+  oy := 0;
+  asp := my / mx;
+  color := RGB(16, 255, 16);
   BuildProb;
 end;
 
@@ -111,10 +104,12 @@ var
   i: integer;
   w: double;
 begin
-  w:= Random;
-  i:= 0;
-  while w > prob[i] do i:=i+1;
-  FindTran:= i;
+  w := Random;
+  i := 0;
+  while w > prob[i] do begin
+    i := i + 1;
+  end;
+  FindTran := i;
 end;
 
 procedure TIFSGraphic.BuildProb;
@@ -122,21 +117,22 @@ var
   i: integer;
 begin
   SetLength(prob, 3);
-  prob[0]:= IFS_Sierpinski[0].p;
-  for i:= 1 to 2 do begin
-    prob[i]:= prob[i-1] + IFS_Sierpinski[i].p;
+  prob[0] := IFS_Sierpinski[0].p;
+  for i := 1 to 2 do begin
+    prob[i] := prob[i - 1] + IFS_Sierpinski[i].p;
   end;
-  prob[2]:= 1;
+  prob[2] := 1;
 end;
 
 procedure TIFSGraphic.MakeTran(var nx, ny: double);
 var
   s: integer;
 begin
-  s:= FindTran;
-  nx:= IFS_Sierpinski[s].x0*ox + IFS_Sierpinski[s].x1*oy + IFS_Sierpinski[s].x2;
-  ny:= IFS_Sierpinski[s].y0*ox + IFS_Sierpinski[s].y1*oy + IFS_Sierpinski[s].y2;
-  ox:= nx; oy:= ny;
+  s := FindTran;
+  nx := IFS_Sierpinski[s].x0 * ox + IFS_Sierpinski[s].x1 * oy + IFS_Sierpinski[s].x2;
+  ny := IFS_Sierpinski[s].y0 * ox + IFS_Sierpinski[s].y1 * oy + IFS_Sierpinski[s].y2;
+  ox := nx;
+  oy := ny;
 end;
 
 procedure TIFSGraphic.Draw(iter: integer);
@@ -145,52 +141,57 @@ var
   nx, ny: double;
   x, y: integer;
 begin
-  nx:= 0; ny:= 0;
-  for n:= 1 to iter do begin
+  nx := 0;
+  ny := 0;
+  for n := 1 to iter do begin
     MakeTran(nx, ny);
-    x:= round(nx*xsc)+XOff;
-    y:= round(asp*ny*ysc)+YOff;
-    bitmap.Canvas.Pixels[x, y]:= color;
+    x := round(nx * xsc) + XOff;
+    y := round(asp * ny * ysc) + YOff;
+    bitmap.Canvas.Pixels[x, y] := color;
   end;
 end;
 
 constructor TForestGraphic.Create(mx, my: integer);
 begin
   inherited Create(mx, my);
-  bx:=0;
-  by:=0;
-  drawForest:= true;
+  bx := 0;
+  by := 0;
+  drawForest := True;
 end;
 
 procedure TForestGraphic.BuildProb;
 begin
   SetLength(prob, 6);
-  prob[0]:= 0.008;
-  prob[1]:= 0.034;
-  prob[2]:= 0.060;
-  prob[3]:= 0.400;
-  prob[4]:= 0.700;
-  prob[5]:= 1.000;
+  prob[0] := 0.008;
+  prob[1] := 0.034;
+  prob[2] := 0.060;
+  prob[3] := 0.400;
+  prob[4] := 0.700;
+  prob[5] := 1.000;
 end;
 
 procedure TForestGraphic.MakeTran(var nx, ny: double);
 var
   s: integer;
 begin
-  s:= FindTran;
-  if s<4 then begin {Generate another point in the fern.}
-    nx:= IFS_fern[s].x0*ox + IFS_fern[s].x1*oy + IFS_fern[s].x2;
-    ny:= IFS_fern[s].y0*ox + IFS_fern[s].y1*oy + IFS_fern[s].y2;
-    ox:=nx; oy:=ny;
-    bx:=nx; by:=ny;
+  s := FindTran;
+  if s < 4 then begin
+    {Generate another point in the fern.}
+    nx := IFS_fern[s].x0 * ox + IFS_fern[s].x1 * oy + IFS_fern[s].x2;
+    ny := IFS_fern[s].y0 * ox + IFS_fern[s].y1 * oy + IFS_fern[s].y2;
+    ox := nx;
+    oy := ny;
+    bx := nx;
+    by := ny;
   end
-  else if drawForest then begin    {Generate another point in the forest.}
-    s:= s-4;
-    nx:= IFS_forest[s].x0*bx + IFS_forest[s].x1*by + IFS_forest[s].x2;
-    ny:= IFS_forest[s].y0*bx + IFS_forest[s].y1*by + IFS_forest[s].y2;
-    bx:= nx; by:= ny;
+  else if drawForest then begin
+    {Generate another point in the forest.}
+    s := s - 4;
+    nx := IFS_forest[s].x0 * bx + IFS_forest[s].x1 * by + IFS_forest[s].x2;
+    ny := IFS_forest[s].y0 * bx + IFS_forest[s].y1 * by + IFS_forest[s].y2;
+    bx := nx;
+    by := ny;
   end;
 end;
 
 end.
-

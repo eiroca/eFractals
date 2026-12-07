@@ -1,5 +1,5 @@
 (* GPL > 3.0
-Copyright (C) 1996-2019 eIrOcA Enrico Croce & Simona Burzio
+Copyright (C) 1996-2026 eIrOcA Enrico Croce & Simona Burzio
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,14 +19,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 *)
 unit FAboutGPL;
 
-{$IFDEF FPC}
-  {$MODE DELPHI}{$H+}
-{$ENDIF}
+{$MODE DELPHI}{$H+}
 
 interface
 
 uses
-  SysUtils, Classes,  Forms, Controls, StdCtrls, Buttons;
+  SysUtils, Classes, Forms, Controls, StdCtrls, Buttons;
 
 type
 
@@ -46,19 +44,15 @@ procedure AboutGPL(me: string);
 
 implementation
 
-{$IFDEF FPC}
-  {$R *.lfm}
-{$ELSE}
-  {$R *.dfm}
-{$ENDIF}
+{$R *.lfm}
 
 procedure AboutGPL(me: string);
 var
   fmAbout: TfmAboutGPL;
 begin
-  fmAbout:= TfmAboutGPL.Create(nil);
+  fmAbout := TfmAboutGPL.Create(nil);
   try
-    fmAbout.Caption:= 'About - ' + me;
+    fmAbout.Caption := 'About - ' + me;
     fmAbout.ShowModal;
   finally
     fmAbout.Free;

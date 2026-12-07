@@ -1,5 +1,5 @@
 (* GPL > 3.0
-Copyright (C) 1996-2014 eIrOcA Enrico Croce & Simona Burzio
+Copyright (C) 1996-2026 eIrOcA Enrico Croce & Simona Burzio
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,18 +19,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 *)
 unit FConf;
 
-{$IFDEF FPC}
-  {$MODE DELPHI}{$H+}
-{$ENDIF}
+{$MODE DELPHI}{$H+}
 
 interface
 
 uses
-{$IFnDEF FPC}
-  Windows, Messages,
-{$ELSE}
   LCLIntf, LCLType,
-{$ENDIF}
   SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, Buttons;
 
@@ -56,11 +50,11 @@ type
     iDirSole: TEdit;
     iAltSole: TEdit;
     Label10: TLabel;
-    BitBtn1: TBitBtn;
-    BitBtn2: TBitBtn;
-    BitBtn3: TBitBtn;
+    btOk: TBitBtn;
+    btCancel: TBitBtn;
+    btRandomize: TBitBtn;
     procedure FormCreate(Sender: TObject);
-    procedure BitBtn3Click(Sender: TObject);
+    procedure btRandomizeClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -72,21 +66,17 @@ var
 
 implementation
 
-{$IFnDEF FPC}
-  {$R *.dfm}
-{$ELSE}
-  {$R *.lfm}
-{$ENDIF}
+{$R *.lfm}
 
-procedure TfmConf.BitBtn3Click(Sender: TObject);
+procedure TfmConf.btRandomizeClick(Sender: TObject);
 begin
-  iSeed.Text:= IntToStr(random(1000000));
+  iSeed.Text := IntToStr(random(1000000));
 end;
 
 procedure TfmConf.FormCreate(Sender: TObject);
 begin
   randomize;
-  iSeed.Text:= IntToStr(random(1000000));
+  btRandomizeClick(Sender);
 end;
 
 end.

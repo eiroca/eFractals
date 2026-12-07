@@ -4,8 +4,8 @@ A GUI program and rendering library for drawing fractals: trees, leaves, landsca
 
 * OS         : Linux / Win32 / MacOS X
 * Type       : GUI
-* Language   : Object Pascal (Lazarus/FPC, Delphi)
-* Dependency : LCL (Lazarus) or VCL (Delphi)
+* Language   : Object Pascal (Lazarus/FPC)
+* Dependency : LCL (Lazarus)
 * Version    : 1.1.0
 
 ## Building
@@ -20,8 +20,6 @@ lazbuild src/eFractals.lpi
 The Lazarus project has `Default`, `Debug`, and `Release` build modes; use
 `lazbuild --bm=Debug src/eFractals.lpi` for runtime checks. Set `BUILD_PATH` to
 redirect build output, including a trailing separator.
-
-Delphi (Win32): open `src/eFractals.dproj` in the IDE and build.
 
 Running the program requires a graphical desktop.
 

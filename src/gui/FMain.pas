@@ -1,5 +1,5 @@
 (* GPL > 3.0
-Copyright (C) 1996-2014 eIrOcA Enrico Croce & Simona Burzio
+Copyright (C) 1996-2026 eIrOcA Enrico Croce & Simona Burzio
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,18 +19,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 *)
 unit FMain;
 
-{$IFDEF FPC}
-  {$MODE DELPHI}{$H+}
-{$ENDIF}
+{$MODE DELPHI}{$H+}
 
 interface
 
 uses
-{$IFnDEF FPC}
-  Windows,
-{$ELSE}
-  LCLIntf, LCLType,
-{$ENDIF}
   uLand, uIFS, uLeaf, uDLA, uBrownian,
   Forms, Menus, Controls, StdCtrls, Classes, Dialogs, ExtCtrls;
 
@@ -54,17 +47,17 @@ type
     DrawLand1: TMenuItem;
     Configure1: TMenuItem;
     Other1: TMenuItem;
-    Forest1: TMenuItem;
-    Leaf1: TMenuItem;
-    tree1: TMenuItem;
-    DLA1: TMenuItem;
+    Forest: TMenuItem;
+    Leaf: TMenuItem;
+    Tree: TMenuItem;
+    DLAClear: TMenuItem;
     DLA2: TMenuItem;
-    AddPoints1: TMenuItem;
-    Aggregate1: TMenuItem;
-    Shoot1: TMenuItem;
-    CloseHole1: TMenuItem;
-    brownmotion2D: TMenuItem;
-    brownmotion1D: TMenuItem;
+    DLAPoints: TMenuItem;
+    DLAAggregate: TMenuItem;
+    DLAShoot: TMenuItem;
+    DLAHoles: TMenuItem;
+    BrownMotion2D: TMenuItem;
+    BrownMotion1D: TMenuItem;
     N2: TMenuItem;
     About1: TMenuItem;
     procedure FormCreate(Sender: TObject);
@@ -76,16 +69,16 @@ type
     procedure Draw3D1Click(Sender: TObject);
     procedure DrawLand1Click(Sender: TObject);
     procedure Configure1Click(Sender: TObject);
-    procedure Forest1Click(Sender: TObject);
-    procedure Leaf1Click(Sender: TObject);
-    procedure tree1Click(Sender: TObject);
-    procedure DLA1Click(Sender: TObject);
-    procedure AddPoints1Click(Sender: TObject);
-    procedure Aggregate1Click(Sender: TObject);
-    procedure Shoot1Click(Sender: TObject);
-    procedure CloseHole1Click(Sender: TObject);
-    procedure brownmotion2DClick(Sender: TObject);
-    procedure brownmotion1DClick(Sender: TObject);
+    procedure ForestClick(Sender: TObject);
+    procedure LeafClick(Sender: TObject);
+    procedure TreeClick(Sender: TObject);
+    procedure DLAClearClick(Sender: TObject);
+    procedure DLAPointsClick(Sender: TObject);
+    procedure DLAAggregateClick(Sender: TObject);
+    procedure DLAShootClick(Sender: TObject);
+    procedure DLAHolesClick(Sender: TObject);
+    procedure BrownMotion2DClick(Sender: TObject);
+    procedure BrownMotion1DClick(Sender: TObject);
     procedure About1Click(Sender: TObject);
   private
     { Private declarations }
@@ -102,13 +95,9 @@ var
 implementation
 
 uses
-  FConf, FAboutGPL, SysUtils;
+  FConf, FAboutGPL, SysUtils, uGraph;
 
-{$IFnDEF FPC}
-  {$R *.dfm}
-{$ELSE}
   {$R *.lfm}
-{$ENDIF}
 
 procedure TfmMain.Exit1Click(Sender: TObject);
 begin
@@ -117,11 +106,11 @@ end;
 
 procedure TfmMain.FormCreate(Sender: TObject);
 begin
-  land1:= TLand1Graphic.Create;
-  land2:= TLand2Graphic.Create;
+  land1 := TLand1Graphic.Create;
   land1.MakeMap;
+  land2 := TLand2Graphic.Create;
   land2.MakeMap;
-  dla:= TDLAGraphic.Create(640,480);
+  dla := TDLAGraphic.Create(640, 480);
 end;
 
 procedure TfmMain.FormDestroy(Sender: TObject);
@@ -131,31 +120,31 @@ begin
   dla.Free;
 end;
 
-procedure TfmMain.Forest1Click(Sender: TObject);
+procedure TfmMain.ForestClick(Sender: TObject);
 var
   f: TIFSGraphic;
 begin
-  f:= TForestGraphic.Create(640, 480);
+  f := TForestGraphic.Create(640, 480);
   f.Draw(40000);
   iImg.Picture.Assign(f.bitmap);
   f.Free;
 end;
 
-procedure TfmMain.Leaf1Click(Sender: TObject);
+procedure TfmMain.LeafClick(Sender: TObject);
 var
   f: TLeafGraphic;
 begin
-  f:= TLeafGraphic.Create;
+  f := TLeafGraphic.Create;
   f.Draw;
   iImg.Picture.Assign(f.bitmap);
   f.Free;
 end;
 
-procedure TfmMain.tree1Click(Sender: TObject);
+procedure TfmMain.TreeClick(Sender: TObject);
 var
   f: TTreeGraphic;
 begin
-  f:= TTreeGraphic.Create;
+  f := TTreeGraphic.Create;
   f.Draw;
   iImg.Picture.Assign(f.bitmap);
   f.Free;
@@ -166,25 +155,25 @@ begin
   land1.MakeMap;
 end;
 
-procedure TfmMain.brownmotion1DClick(Sender: TObject);
+procedure TfmMain.BrownMotion1DClick(Sender: TObject);
 var
   f: TBrownianMotionGraphic;
-  i: Integer;
+  i: integer;
 begin
-  f:= TBrownianMotionGraphic.Create;
-  for i:= 0 to 2 do begin
-    f.Draw(i, RGB(i*20+50, i*20+50, i*20+50));
+  f := TBrownianMotionGraphic.Create;
+  for i := 0 to 2 do begin
+    f.Draw1D(i, RGBToColor(i * 20 + 50, i * 20 + 50, i * 20 + 50));
   end;
   iImg.Picture.Assign(f.bitmap);
   f.Free;
 end;
 
-procedure TfmMain.brownmotion2DClick(Sender: TObject);
+procedure TfmMain.BrownMotion2DClick(Sender: TObject);
 var
   f: TBrownianMotionGraphic;
 begin
-  f:= TBrownianMotionGraphic.Create;
-  f.Draw2;
+  f := TBrownianMotionGraphic.Create;
+  f.Draw2D;
   iImg.Picture.Assign(f.bitmap);
   f.Free;
 end;
@@ -194,19 +183,25 @@ begin
   AboutGPL(Application.Title);
 end;
 
-procedure TfmMain.AddPoints1Click(Sender: TObject);
+procedure TfmMain.DLAPointsClick(Sender: TObject);
 begin
   dla.AddPoints(10);
   iImg.Picture.Assign(dla.bitmap);
 end;
 
-procedure TfmMain.Aggregate1Click(Sender: TObject);
+procedure TfmMain.DLAAggregateClick(Sender: TObject);
 begin
   dla.Aggregate;
   iImg.Picture.Assign(dla.bitmap);
 end;
 
-procedure TfmMain.CloseHole1Click(Sender: TObject);
+procedure TfmMain.DLAShootClick(Sender: TObject);
+begin
+  dla.Shoot(1000);
+  iImg.Picture.Assign(dla.bitmap);
+end;
+
+procedure TfmMain.DLAHolesClick(Sender: TObject);
 begin
   dla.CloseHoles;
   iImg.Picture.Assign(dla.bitmap);
@@ -216,23 +211,27 @@ procedure TfmMain.Configure1Click(Sender: TObject);
 begin
   if fmConf.ShowModal = mrOk then begin
     Application.ProcessMessages;
-    RandSeed:= StrToIntDef(fmConf.iSeed.Text, 0);
-    land2.ang:= StrToIntDef(fmConf.iAngolo.Text, 0);
-    land2.df:= StrToFloatDef(fmConf.iDistF.Text, 0);
-    land2.lato:= StrToIntDef(fmConf.iLato.Text, 0);
-    land2.altmax:= StrToIntDef(fmConf.iAltMax.Text, 0);
-    land2.livmare:= StrToIntDef(fmConf.iAltezzaMare.Text, 0);
-    land2.altz:= StrToFloatDef(fmConf.iAltVista.Text, 0);
-    land2.dimen:= StrToFloatDef(fmConf.iDimensione.Text, 0);
-    land2.solx:= StrToIntDef(fmConf.iDirSole.Text, 0);
-    land2.soly:= StrToIntDef(fmConf.iAltSole.Text, 0);
-    land2.MakeMap;
+    try
+      RandSeed := StrToIntDef(fmConf.iSeed.Text, 0);
+      land2.ang := StrToIntDef(fmConf.iAngolo.Text, land2.ang);
+      land2.df := StrToFloatDef(fmConf.iDistF.Text, land2.df);
+      land2.lato := StrToIntDef(fmConf.iLato.Text, land2.lato);
+      land2.altmax := StrToIntDef(fmConf.iAltMax.Text, land2.altmax);
+      land2.livmare := StrToIntDef(fmConf.iAltezzaMare.Text, land2.livmare);
+      land2.altz := StrToFloatDef(fmConf.iAltVista.Text, land2.altz);
+      land2.dimen := StrToFloatDef(fmConf.iDimensione.Text, land2.dimen);
+      land2.solx := StrToIntDef(fmConf.iDirSole.Text, land2.solx);
+      land2.soly := StrToIntDef(fmConf.iAltSole.Text, land2.soly);
+      land2.MakeMap;
+    except
+      On E: EConvertError do ;
+    end;
   end;
 end;
 
-procedure TfmMain.DLA1Click(Sender: TObject);
+procedure TfmMain.DLAClearClick(Sender: TObject);
 begin
-  dla.clear;
+  dla.Clear;
   iImg.Picture.Assign(dla.bitmap);
 end;
 
@@ -261,15 +260,9 @@ var
   path: string;
 begin
   if dlSave.Execute then begin
-    path:= dlSave.FileName;
+    path := dlSave.FileName;
     iImg.Picture.SaveToFile(path);
   end;
-end;
-
-procedure TfmMain.Shoot1Click(Sender: TObject);
-begin
-  dla.Shoot(1000);
-  iImg.Picture.Assign(dla.bitmap);
 end;
 
 end.

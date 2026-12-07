@@ -1,5 +1,5 @@
 (* GPL > 3.0
-Copyright (C) 1996-2014 eIrOcA Enrico Croce & Simona Burzio
+Copyright (C) 1996-2026 eIrOcA Enrico Croce & Simona Burzio
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,15 +19,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 *)
 program eFractals;
 
-{$IFDEF FPC}
-  {$MODE Delphi}
-{$ENDIF}
+{$MODE Delphi}
 
 uses
-  {$IFnDEF FPC}
-  {$ELSE}
   Interfaces,
-  {$ENDIF }
   Forms,
   uGraph in 'lib\uGraph.pas',
   uLand in 'lib\uLand.pas',
@@ -39,7 +34,7 @@ uses
   FMain in 'gui\FMain.pas' {fmMain},
   FAboutGPL in 'ext\FAboutGPL.pas';
 
-{$R *.res}
+  {$R *.res}
 
 begin
   Application.Initialize;
