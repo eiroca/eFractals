@@ -56,15 +56,15 @@ type
     Other1: TMenuItem;
     Forest1: TMenuItem;
     Leaf1: TMenuItem;
-    ree1: TMenuItem;
+    tree1: TMenuItem;
     DLA1: TMenuItem;
     DLA2: TMenuItem;
     AddPoints1: TMenuItem;
     Aggregate1: TMenuItem;
     Shoot1: TMenuItem;
     CloseHole1: TMenuItem;
-    aaa1: TMenuItem;
-    aa1: TMenuItem;
+    brownmotion2D: TMenuItem;
+    brownmotion1D: TMenuItem;
     N2: TMenuItem;
     About1: TMenuItem;
     procedure FormCreate(Sender: TObject);
@@ -78,14 +78,14 @@ type
     procedure Configure1Click(Sender: TObject);
     procedure Forest1Click(Sender: TObject);
     procedure Leaf1Click(Sender: TObject);
-    procedure ree1Click(Sender: TObject);
+    procedure tree1Click(Sender: TObject);
     procedure DLA1Click(Sender: TObject);
     procedure AddPoints1Click(Sender: TObject);
     procedure Aggregate1Click(Sender: TObject);
     procedure Shoot1Click(Sender: TObject);
     procedure CloseHole1Click(Sender: TObject);
-    procedure aaa1Click(Sender: TObject);
-    procedure aa1Click(Sender: TObject);
+    procedure brownmotion2DClick(Sender: TObject);
+    procedure brownmotion1DClick(Sender: TObject);
     procedure About1Click(Sender: TObject);
   private
     { Private declarations }
@@ -151,7 +151,7 @@ begin
   f.Free;
 end;
 
-procedure TfmMain.ree1Click(Sender: TObject);
+procedure TfmMain.tree1Click(Sender: TObject);
 var
   f: TTreeGraphic;
 begin
@@ -166,7 +166,7 @@ begin
   land1.MakeMap;
 end;
 
-procedure TfmMain.aa1Click(Sender: TObject);
+procedure TfmMain.brownmotion1DClick(Sender: TObject);
 var
   f: TBrownianMotionGraphic;
   i: Integer;
@@ -179,7 +179,7 @@ begin
   f.Free;
 end;
 
-procedure TfmMain.aaa1Click(Sender: TObject);
+procedure TfmMain.brownmotion2DClick(Sender: TObject);
 var
   f: TBrownianMotionGraphic;
 begin

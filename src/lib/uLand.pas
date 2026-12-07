@@ -530,7 +530,7 @@ begin
       else begin
         (* ruota e calcola la prospettiva dei punti *)
         ToScreen(i*l-lato shr 1,lato-j*l,z1-Alt, x1, y1);
-        ToScreen(i*l-lato shr 1,lato-(j*l+l),z3-Alt, x2, y3);
+        ToScreen(i*l-lato shr 1,lato-(j*l+l),z3-Alt, x3, y3);
       end;
       (* calcola le coordinate effettive dei punti sullo schermo, giacchŠ quelle attualmente inserite sono misurate in metri *)
       ToScreen(i*l+l-lato shr 1,lato-j*l,z2-Alt,x2, y2);

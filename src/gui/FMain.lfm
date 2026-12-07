@@ -81,17 +81,17 @@ object fmMain: TfmMain
         Caption = '&Leaf'
         OnClick = Leaf1Click
       end
-      object ree1: TMenuItem
+      object tree1: TMenuItem
         Caption = '&Tree'
-        OnClick = ree1Click
+        OnClick = tree1Click
       end
-      object aaa1: TMenuItem
+      object brownmotion2D: TMenuItem
         Caption = 'Brownian Motion &2D'
-        OnClick = aaa1Click
+        OnClick = brownmotion2DClick
       end
-      object aa1: TMenuItem
+      object brownmotion1D: TMenuItem
         Caption = 'Brownian Motion &1D'
-        OnClick = aa1Click
+        OnClick = brownmotion1DClick
       end
     end
     object DLA2: TMenuItem
