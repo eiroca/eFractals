@@ -1,201 +1,315 @@
 object fmConf: TfmConf
   Left = 443
-  Height = 236
+  Height = 212
   Top = 309
   Width = 441
+  AutoSize = True
   BorderIcons = [biSystemMenu]
   BorderStyle = bsDialog
   Caption = 'Configurazione Terreno'
-  ClientHeight = 236
+  ClientHeight = 212
   ClientWidth = 441
   Position = poMainFormCenter
   LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   object Label1: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = iAngolo
+    AnchorSideTop.Side = asrCenter
     Left = 8
-    Height = 36
-    Top = 5
-    Width = 50
-    AutoSize = False
+    Height = 15
+    Top = 12
+    Width = 39
+    BorderSpacing.Left = 8
     Caption = 'Angolo'
     Layout = tlCenter
     ParentColor = False
   end
   object Label2: TLabel
-    Left = 210
-    Height = 36
-    Top = 5
-    Width = 45
-    AutoSize = False
+    AnchorSideLeft.Control = iAngolo
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iDistF
+    AnchorSideTop.Side = asrCenter
+    Left = 204
+    Height = 15
+    Top = 12
+    Width = 33
+    BorderSpacing.Left = 15
     Caption = 'Dist. f.'
     Layout = tlCenter
     ParentColor = False
   end
   object Label3: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = iLato
     Left = 8
-    Height = 41
-    Top = 41
-    Width = 30
-    AutoSize = False
+    Height = 15
+    Top = 39
+    Width = 23
+    BorderSpacing.Left = 8
     Caption = 'Lato'
     Layout = tlCenter
     ParentColor = False
   end
   object Label4: TLabel
-    Left = 210
-    Height = 36
-    Top = 41
-    Width = 117
-    AutoSize = False
+    AnchorSideLeft.Control = iAngolo
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iAltMax
+    Left = 204
+    Height = 15
+    Top = 39
+    Width = 87
+    BorderSpacing.Left = 15
     Caption = 'Altezza massima'
     Layout = tlCenter
     ParentColor = False
   end
   object Label5: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = iAltezzaMare
+    AnchorSideTop.Side = asrCenter
     Left = 8
-    Height = 36
-    Top = 77
-    Width = 90
-    AutoSize = False
+    Height = 15
+    Top = 74
+    Width = 67
+    BorderSpacing.Left = 8
     Caption = 'Altezza mare'
     Layout = tlCenter
     ParentColor = False
   end
   object Label6: TLabel
-    Left = 210
-    Height = 36
-    Top = 77
-    Width = 88
-    AutoSize = False
+    AnchorSideLeft.Control = iAngolo
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iAltVista
+    AnchorSideTop.Side = asrCenter
+    Left = 204
+    Height = 15
+    Top = 74
+    Width = 64
+    BorderSpacing.Left = 15
     Caption = 'Altezza vista'
     Layout = tlCenter
     ParentColor = False
   end
   object Label7: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = iDimensione
+    AnchorSideTop.Side = asrCenter
     Left = 8
-    Height = 36
-    Top = 113
-    Width = 85
-    AutoSize = False
+    Height = 15
+    Top = 105
+    Width = 63
+    BorderSpacing.Left = 8
     Caption = 'Dimensione'
     Layout = tlCenter
     ParentColor = False
   end
   object Label8: TLabel
-    Left = 210
-    Height = 36
-    Top = 113
-    Width = 98
-    AutoSize = False
+    AnchorSideLeft.Control = iAngolo
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iSeed
+    AnchorSideTop.Side = asrCenter
+    Left = 204
+    Height = 15
+    Top = 105
+    Width = 74
+    BorderSpacing.Left = 15
     Caption = 'Seme random'
     Layout = tlCenter
     ParentColor = False
   end
   object Label9: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = iDirSole
+    AnchorSideTop.Side = asrCenter
     Left = 8
-    Height = 36
-    Top = 149
-    Width = 101
-    AutoSize = False
+    Height = 15
+    Top = 136
+    Width = 73
+    BorderSpacing.Left = 8
     Caption = 'Direzione sole'
     Layout = tlCenter
     ParentColor = False
   end
   object Label10: TLabel
-    Left = 210
-    Height = 36
-    Top = 149
-    Width = 85
-    AutoSize = False
+    AnchorSideLeft.Control = iAngolo
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iAltSole
+    AnchorSideTop.Side = asrCenter
+    Left = 204
+    Height = 15
+    Top = 136
+    Width = 61
+    BorderSpacing.Left = 15
     Caption = 'Altezza sole'
     Layout = tlCenter
     ParentColor = False
   end
   object iAngolo: TEdit
-    Left = 114
-    Height = 36
-    Top = 5
-    Width = 75
+    AnchorSideLeft.Control = Label9
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = Owner
+    Left = 89
+    Height = 23
+    Top = 8
+    Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
     TabOrder = 0
     Text = '0'
   end
   object iDistF: TEdit
-    Left = 332
-    Height = 36
-    Top = 5
+    AnchorSideLeft.Control = Label4
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 299
+    Height = 23
+    Top = 8
     Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
     TabOrder = 5
     Text = '1.1'
   end
   object iLato: TEdit
-    Left = 114
-    Height = 36
-    Top = 41
-    Width = 75
+    AnchorSideLeft.Control = Label9
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iAngolo
+    AnchorSideTop.Side = asrBottom
+    Left = 89
+    Height = 23
+    Top = 39
+    Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
     TabOrder = 1
     Text = '30000'
   end
   object iAltMax: TEdit
-    Left = 332
-    Height = 36
-    Top = 41
+    AnchorSideLeft.Control = Label4
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iDistF
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Side = asrBottom
+    Left = 299
+    Height = 23
+    Top = 39
     Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
     TabOrder = 6
     Text = '10000'
   end
   object iAltezzaMare: TEdit
-    Left = 114
-    Height = 36
-    Top = 77
-    Width = 75
+    AnchorSideLeft.Control = Label9
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iLato
+    AnchorSideTop.Side = asrBottom
+    Left = 89
+    Height = 23
+    Top = 70
+    Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
     TabOrder = 2
     Text = '5000'
   end
   object iAltVista: TEdit
-    Left = 332
-    Height = 36
-    Top = 77
+    AnchorSideLeft.Control = Label4
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iAltMax
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Side = asrBottom
+    Left = 299
+    Height = 23
+    Top = 70
     Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
     TabOrder = 7
     Text = '100.0'
   end
   object iDimensione: TEdit
-    Left = 114
-    Height = 36
-    Top = 113
-    Width = 75
+    AnchorSideLeft.Control = Label9
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iAltezzaMare
+    AnchorSideTop.Side = asrBottom
+    Left = 89
+    Height = 23
+    Top = 101
+    Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
     TabOrder = 3
     Text = '2.3'
   end
   object iSeed: TEdit
-    Left = 332
-    Height = 36
-    Top = 113
+    AnchorSideLeft.Control = Label4
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iAltVista
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Side = asrBottom
+    Left = 299
+    Height = 23
+    Top = 101
     Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
     TabOrder = 8
     Text = '332422656'
   end
   object iDirSole: TEdit
-    Left = 114
-    Height = 36
-    Top = 149
-    Width = 75
+    AnchorSideLeft.Control = Label9
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iDimensione
+    AnchorSideTop.Side = asrBottom
+    Left = 89
+    Height = 23
+    Top = 132
+    Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
     TabOrder = 4
     Text = '315'
   end
   object iAltSole: TEdit
-    Left = 332
-    Height = 36
-    Top = 149
+    AnchorSideLeft.Control = Label4
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = iSeed
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Side = asrBottom
+    Left = 299
+    Height = 23
+    Top = 132
     Width = 100
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 8
     TabOrder = 9
     Text = '45'
   end
   object btOk: TBitBtn
-    Left = 320
-    Height = 37
-    Top = 192
-    Width = 110
+    AnchorSideTop.Control = iDirSole
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Left = 371
+    Height = 34
+    Top = 170
+    Width = 62
+    Anchors = [akTop, akRight, akBottom]
+    AutoSize = True
+    BorderSpacing.Top = 15
+    BorderSpacing.Right = 8
+    BorderSpacing.Bottom = 8
     Default = True
     DefaultCaption = True
     Kind = bkOK
@@ -203,10 +317,20 @@ object fmConf: TfmConf
     TabOrder = 12
   end
   object btCancel: TBitBtn
-    Left = 208
-    Height = 35
-    Top = 192
-    Width = 110
+    AnchorSideTop.Control = iDirSole
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = btOk
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Left = 281
+    Height = 34
+    Top = 170
+    Width = 82
+    Anchors = [akTop, akRight, akBottom]
+    AutoSize = True
+    BorderSpacing.Top = 15
+    BorderSpacing.Right = 8
+    BorderSpacing.Bottom = 8
     Cancel = True
     DefaultCaption = True
     Kind = bkCancel
@@ -214,10 +338,20 @@ object fmConf: TfmConf
     TabOrder = 11
   end
   object btRandomize: TBitBtn
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = iDirSole
+    AnchorSideTop.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
     Left = 8
-    Height = 35
-    Top = 192
-    Width = 136
+    Height = 34
+    Top = 170
+    Width = 107
+    Anchors = [akTop, akLeft, akBottom]
+    AutoSize = True
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 15
+    BorderSpacing.Bottom = 8
     Caption = '&Randomize'
     Glyph.Data = {
       DE010000424DDE01000000000000760000002800000024000000120000000100

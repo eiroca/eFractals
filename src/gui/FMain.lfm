@@ -24,7 +24,7 @@ object fmMain: TfmMain
   end
   object MainMenu1: TMainMenu
     Left = 52
-    Top = 81
+    Top = 80
     object File1: TMenuItem
       Caption = '&File'
       object SaveBitmap1: TMenuItem

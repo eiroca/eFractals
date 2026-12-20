@@ -144,16 +144,21 @@ begin
     YNew := round(asp * Level * Scale * sin(Dir)) + y;  {varies the branch size.}
     if Level < 5 then begin
       bitmap.canvas.Pen.Color := col2;
-      bitmap.canvas.Pen.Width := 1;
+      if Level = 4 then begin
+        bitmap.canvas.Pen.Width := 2;
+      end
+      else begin
+        bitmap.canvas.Pen.Width := 1;
+      end;
     end
     else begin
       bitmap.canvas.Pen.Color := col1; {Green leaves}
-      bitmap.canvas.Pen.Width := 2;
+      bitmap.canvas.Pen.Width := 3;
       if Level > 9 then begin
-        bitmap.canvas.Pen.Width := 4;
+        bitmap.canvas.Pen.Width := 10;
       end
       else if Level > 7 then begin
-        bitmap.canvas.Pen.Width := 3;
+        bitmap.canvas.Pen.Width := 6;
       end;
     end;
     bitmap.canvas.MoveTo(x, y);
