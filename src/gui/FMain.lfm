@@ -27,9 +27,9 @@ object fmMain: TfmMain
     Top = 80
     object File1: TMenuItem
       Caption = '&File'
-      object SaveBitmap1: TMenuItem
+      object miSave: TMenuItem
         Caption = '&Save picture'
-        OnClick = SaveBitmap1Click
+        OnClick = miSaveClick
       end
       object N1: TMenuItem
         Caption = '-'

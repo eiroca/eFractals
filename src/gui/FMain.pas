@@ -25,7 +25,9 @@ interface
 
 uses
   uLand, uIFS, uLeaf, uDLA, uBrownian,
-  Forms, Menus, Controls, StdCtrls, Classes, Dialogs, ExtCtrls;
+  SysUtils, Graphics,
+  Forms, Menus, Controls, StdCtrls, Classes, Dialogs, ExtCtrls,
+  uGraph;
 
 type
 
@@ -36,7 +38,7 @@ type
     iImg: TImage;
     MainMenu1: TMainMenu;
     File1: TMenuItem;
-    SaveBitmap1: TMenuItem;
+    miSave: TMenuItem;
     N1: TMenuItem;
     Exit1: TMenuItem;
     Land11: TMenuItem;
@@ -62,7 +64,7 @@ type
     About1: TMenuItem;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
-    procedure SaveBitmap1Click(Sender: TObject);
+    procedure miSaveClick(Sender: TObject);
     procedure Exit1Click(Sender: TObject);
     procedure Regenerate1Click(Sender: TObject);
     procedure Draw2D1Click(Sender: TObject);
@@ -85,6 +87,7 @@ type
     land1: TLand1Graphic;
     land2: TLand2Graphic;
     dla: TDLAGraphic;
+    procedure ShowImg(const b: TBitmap);
   public
     { Public declarations }
   end;
@@ -95,7 +98,7 @@ var
 implementation
 
 uses
-  FConf, FAboutGPL, SysUtils, uGraph;
+  FConf, FAboutGPL;
 
   {$R *.lfm}
 
@@ -106,6 +109,7 @@ end;
 
 procedure TfmMain.FormCreate(Sender: TObject);
 begin
+  miSave.Enabled := False;
   land1 := TLand1Graphic.Create;
   land1.MakeMap;
   land2 := TLand2Graphic.Create;
@@ -126,7 +130,7 @@ var
 begin
   f := TForestGraphic.Create(640, 480);
   f.Draw(40000);
-  iImg.Picture.Assign(f.bitmap);
+  ShowImg(f.bitmap);
   f.Free;
 end;
 
@@ -136,7 +140,7 @@ var
 begin
   f := TLeafGraphic.Create;
   f.Draw;
-  iImg.Picture.Assign(f.bitmap);
+  ShowImg(f.bitmap);
   f.Free;
 end;
 
@@ -146,7 +150,7 @@ var
 begin
   f := TTreeGraphic.Create;
   f.Draw;
-  iImg.Picture.Assign(f.bitmap);
+  ShowImg(f.bitmap);
   f.Free;
 end;
 
@@ -164,8 +168,9 @@ begin
   for i := 0 to 2 do begin
     f.Draw1D(i, RGBToColor(i * 20 + 50, i * 20 + 50, i * 20 + 50));
   end;
-  iImg.Picture.Assign(f.bitmap);
+  ShowImg(f.bitmap);
   f.Free;
+  miSave.Enabled := True;
 end;
 
 procedure TfmMain.BrownMotion2DClick(Sender: TObject);
@@ -174,7 +179,7 @@ var
 begin
   f := TBrownianMotionGraphic.Create;
   f.Draw2D;
-  iImg.Picture.Assign(f.bitmap);
+  ShowImg(f.bitmap);
   f.Free;
 end;
 
@@ -186,25 +191,25 @@ end;
 procedure TfmMain.DLAPointsClick(Sender: TObject);
 begin
   dla.AddPoints(10);
-  iImg.Picture.Assign(dla.bitmap);
+  ShowImg(dla.bitmap);
 end;
 
 procedure TfmMain.DLAAggregateClick(Sender: TObject);
 begin
   dla.Aggregate;
-  iImg.Picture.Assign(dla.bitmap);
+  ShowImg(dla.bitmap);
 end;
 
 procedure TfmMain.DLAShootClick(Sender: TObject);
 begin
   dla.Shoot(1000);
-  iImg.Picture.Assign(dla.bitmap);
+  ShowImg(dla.bitmap);
 end;
 
 procedure TfmMain.DLAHolesClick(Sender: TObject);
 begin
   dla.CloseHoles;
-  iImg.Picture.Assign(dla.bitmap);
+  ShowImg(dla.bitmap);
 end;
 
 procedure TfmMain.Configure1Click(Sender: TObject);
@@ -239,23 +244,23 @@ procedure TfmMain.Draw2D1Click(Sender: TObject);
 begin
   land1.Clear;
   land1.DrawMap2D;
-  iImg.Picture.Assign(land1.bitmap);
+  ShowImg(land1.bitmap);
 end;
 
 procedure TfmMain.Draw3D1Click(Sender: TObject);
 begin
   land1.Clear;
   land1.DrawMap3D;
-  iImg.Picture.Assign(land1.bitmap);
+  ShowImg(land1.bitmap);
 end;
 
 procedure TfmMain.DrawLand1Click(Sender: TObject);
 begin
   land2.DrawMap3D;
-  iImg.Picture.Assign(land2.bitmap);
+  ShowImg(land2.bitmap);
 end;
 
-procedure TfmMain.SaveBitmap1Click(Sender: TObject);
+procedure TfmMain.miSaveClick(Sender: TObject);
 var
   path: string;
 begin
@@ -263,6 +268,12 @@ begin
     path := dlSave.FileName;
     iImg.Picture.SaveToFile(path);
   end;
+end;
+
+procedure TfmMain.ShowImg(const b: TBitmap);
+begin
+  iImg.Picture.Assign(b);
+  miSave.Enabled := True;
 end;
 
 end.
