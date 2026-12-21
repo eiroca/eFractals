@@ -187,12 +187,12 @@
     <Version Value="11"/>
     <PathDelim Value="\"/>
     <Target>
-      <Filename Value="$Env(BUILD_PATH)eFractals\eFractals"/>
+      <Filename Value="$Env(BUILD_PATH)$NameOnly($(ProjFile))\$(BuildMode)\$NameOnly($(ProjFile))"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="lib;gui;$(ProjOutDir)"/>
       <OtherUnitFiles Value="lib;gui;ext"/>
-      <UnitOutputDirectory Value="$Env(BUILD_PATH)eFractals\lib\$(TargetCPU)-$(TargetOS)"/>
+      <UnitOutputDirectory Value="$Env(BUILD_PATH)$NameOnly($(ProjFile))\$(BuildMode)\units-$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Parsing>
       <SyntaxOptions>
